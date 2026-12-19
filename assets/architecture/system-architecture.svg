@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="790" fill="#f8fafc"/>
+  <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">ClothTrack: System Architecture</text>
+  <text x="600" y="64" text-anchor="middle" font-size="14" fill="#64748b">Inventory, POS and label printing for a clothing shop</text>
+
+  <!-- ── Client tier ───────────────────────────── -->
+  <rect x="40" y="90" width="1120" height="190" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="60" y="116" font-size="15" font-weight="700" fill="#4338ca">BROWSER (desktop / phone)</text>
+
+  <rect x="60" y="132" width="430" height="130" rx="10" fill="#ffffff" stroke="#818cf8"/>
+  <text x="275" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b4b">React 19 SPA (Vite)</text>
+  <text x="80" y="184" font-size="13" fill="#334155">Dashboard · POS Checkout · Inventory Catalog</text>
+  <text x="80" y="204" font-size="13" fill="#334155">Reports &amp; Charts · My Sales · Staff · Alerts</text>
+  <text x="80" y="224" font-size="13" fill="#334155">Role-based navigation (owner / cashier / sales)</text>
+  <text x="80" y="244" font-size="13" fill="#334155">Recharts · lucide-react icons</text>
+
+  <rect x="510" y="132" width="200" height="60" rx="10" fill="#ffffff" stroke="#818cf8"/>
+  <text x="610" y="157" text-anchor="middle" font-size="14" font-weight="600" fill="#1e1b4b">Camera QR scanner</text>
+  <text x="610" y="177" text-anchor="middle" font-size="12" fill="#475569">html5-qrcode</text>
+
+  <rect x="510" y="202" width="200" height="60" rx="10" fill="#ffffff" stroke="#818cf8"/>
+  <text x="610" y="227" text-anchor="middle" font-size="14" font-weight="600" fill="#1e1b4b">Amharic toggle</text>
+  <text x="610" y="247" text-anchor="middle" font-size="12" fill="#475569">Google Translate widget</text>
+
+  <rect x="730" y="132" width="210" height="130" rx="10" fill="#ffffff" stroke="#818cf8"/>
+  <text x="835" y="158" text-anchor="middle" font-size="14" font-weight="600" fill="#1e1b4b">Label printing</text>
+  <text x="745" y="184" font-size="12" fill="#475569">Web Bluetooth → ESC/POS</text>
+  <text x="745" y="204" font-size="12" fill="#475569">bytes built in the browser</text>
+  <text x="745" y="224" font-size="12" fill="#475569">or system print (58 mm tag)</text>
+
+  <rect x="980" y="150" width="160" height="94" rx="10" fill="#fff7ed" stroke="#f97316"/>
+  <text x="1060" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#7c2d12">58 mm thermal</text>
+  <text x="1060" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#7c2d12">label printer</text>
+  <text x="1060" y="226" text-anchor="middle" font-size="12" fill="#9a3412">Bluetooth LE</text>
+  <line x1="940" y1="197" x2="976" y2="197" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- client → API -->
+  <line x1="275" y1="262" x2="275" y2="342" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="288" width="270" height="28" rx="6" fill="#f8fafc"/>
+  <text x="298" y="307" font-size="13" fill="#334155">HTTPS /api/* · JWT Bearer token</text>
+
+  <!-- ── API tier ──────────────────────────────── -->
+  <rect x="40" y="346" width="1120" height="232" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="60" y="372" font-size="15" font-weight="700" fill="#047857">BACKEND: Node.js + Express 4 REST API</text>
+
+  <rect x="60" y="388" width="250" height="172" rx="10" fill="#ffffff" stroke="#34d399"/>
+  <text x="185" y="414" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">Middleware pipeline</text>
+  <text x="78" y="440" font-size="13" fill="#334155">helmet · cors · morgan</text>
+  <text x="78" y="462" font-size="13" fill="#334155">rate limit (200 / 15 min)</text>
+  <text x="78" y="484" font-size="13" fill="#334155">JWT authenticate</text>
+  <text x="78" y="506" font-size="13" fill="#334155">authorize(role…) guard</text>
+  <text x="78" y="528" font-size="13" fill="#334155">express-validator</text>
+  <text x="78" y="550" font-size="13" fill="#334155">central error handler</text>
+
+  <line x1="310" y1="474" x2="346" y2="474" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="350" y="388" width="560" height="172" rx="10" fill="#ffffff" stroke="#34d399"/>
+  <text x="630" y="414" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">12 feature modules (routes → controller → service)</text>
+  <g font-size="13" fill="#065f46">
+    <rect x="368" y="428" width="122" height="30" rx="6" fill="#d1fae5"/><text x="429" y="448" text-anchor="middle">auth</text>
+    <rect x="502" y="428" width="122" height="30" rx="6" fill="#d1fae5"/><text x="563" y="448" text-anchor="middle">users</text>
+    <rect x="636" y="428" width="122" height="30" rx="6" fill="#d1fae5"/><text x="697" y="448" text-anchor="middle">products</text>
+    <rect x="770" y="428" width="122" height="30" rx="6" fill="#d1fae5"/><text x="831" y="448" text-anchor="middle">categories</text>
+    <rect x="368" y="468" width="122" height="30" rx="6" fill="#d1fae5"/><text x="429" y="488" text-anchor="middle">suppliers</text>
+    <rect x="502" y="468" width="122" height="30" rx="6" fill="#d1fae5"/><text x="563" y="488" text-anchor="middle">stock</text>
+    <rect x="636" y="468" width="122" height="30" rx="6" fill="#d1fae5"/><text x="697" y="488" text-anchor="middle">sales</text>
+    <rect x="770" y="468" width="122" height="30" rx="6" fill="#d1fae5"/><text x="831" y="488" text-anchor="middle">returns</text>
+    <rect x="368" y="508" width="122" height="30" rx="6" fill="#d1fae5"/><text x="429" y="528" text-anchor="middle">alerts</text>
+    <rect x="502" y="508" width="122" height="30" rx="6" fill="#d1fae5"/><text x="563" y="528" text-anchor="middle">qr</text>
+    <rect x="636" y="508" width="122" height="30" rx="6" fill="#d1fae5"/><text x="697" y="528" text-anchor="middle">reports</text>
+    <rect x="770" y="508" width="122" height="30" rx="6" fill="#d1fae5"/><text x="831" y="528" text-anchor="middle">deploy (webhook)</text>
+  </g>
+
+  <rect x="930" y="388" width="210" height="172" rx="10" fill="#ffffff" stroke="#34d399"/>
+  <text x="1035" y="414" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">Shared helpers</text>
+  <text x="946" y="442" font-size="13" fill="#334155">SKU generator</text>
+  <text x="946" y="460" font-size="12" fill="#64748b">CLT-N, reuses freed numbers</text>
+  <text x="946" y="490" font-size="13" fill="#334155">Low-stock checker</text>
+  <text x="946" y="508" font-size="12" fill="#64748b">opens / resolves alerts</text>
+  <text x="946" y="538" font-size="13" fill="#334155">QR PNG generator</text>
+  <text x="946" y="554" font-size="12" fill="#64748b">qrcode library</text>
+
+  <!-- API → DB -->
+  <line x1="630" y1="560" x2="630" y2="616" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="645" y="587" width="330" height="26" rx="6" fill="#f8fafc"/>
+  <text x="652" y="605" font-size="13" fill="#334155">pg / Neon serverless driver · SQL transactions</text>
+
+  <!-- ── Data tier ─────────────────────────────── -->
+  <rect x="40" y="620" width="1120" height="120" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="60" y="646" font-size="15" font-weight="700" fill="#1d4ed8">DATA: PostgreSQL (10 tables, 7 enum types, 16 indexes)</text>
+  <g font-size="12.5" fill="#1e3a8a">
+    <rect x="60"  y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="110" y="681" text-anchor="middle">users</text>
+    <rect x="170" y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="220" y="681" text-anchor="middle">categories</text>
+    <rect x="280" y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="330" y="681" text-anchor="middle">suppliers</text>
+    <rect x="390" y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="440" y="681" text-anchor="middle">products</text>
+    <rect x="500" y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="550" y="681" text-anchor="middle">sales</text>
+    <rect x="610" y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="660" y="681" text-anchor="middle">sale_items</text>
+    <rect x="720" y="662" width="100" height="28" rx="6" fill="#dbeafe"/><text x="770" y="681" text-anchor="middle">returns</text>
+    <rect x="830" y="662" width="130" height="28" rx="6" fill="#dbeafe"/><text x="895" y="681" text-anchor="middle">stock_movements</text>
+    <rect x="970" y="662" width="170" height="28" rx="6" fill="#dbeafe"/><text x="1055" y="681" text-anchor="middle">low_stock_alerts</text>
+    <rect x="60"  y="698" width="130" height="28" rx="6" fill="#dbeafe"/><text x="125" y="717" text-anchor="middle">qr_print_log</text>
+  </g>
+  <text x="600" y="772" text-anchor="middle" font-size="13" fill="#475569">Hosting: Vercel Services (frontend + API, Neon Postgres) or a Linux server (PM2, auto-deploy from a GitHub webhook)</text>
+</svg>
